@@ -27,8 +27,8 @@ GitHub Pages user site, which it now is: https://matt-stretton.github.io/.
 
 No JavaScript build, no `package.json`, no database, no server-side code. The page loads Alpine.js
 from unpkg (unversioned; it drives the phone menu), Lineicons and animate.css from CDNs, the two
-Google Fonts (from the stylesheet's `@import`), and Static Contact's botbuster script with the form. There
-is no analytics tag.
+Google Fonts (from the stylesheet's `@import`), and Static Contact's botbuster script with the form. The
+production build also loads Google Tag Manager (`params.gtm_id`, since 2026-11-30); `make serve` does not.
 
 `.doncheckin/` (gitignored) holds what the client sent: the headshot original, his reference
 screenshot of the icon style, and two files from another surgeon's site (`ZM-logo_65px.png`,

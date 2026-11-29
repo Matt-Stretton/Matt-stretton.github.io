@@ -49,7 +49,8 @@ pagination.pagerSize = 20
     author = "Dr Matt Stretton"
     info = "Otolaryngologist, Head and Neck Surgeon"
 
-    # analytics: none yet (Nick's ids were removed with the copy)
+    # Google Tag Manager container; loaded in the production build only (baseof.html)
+    gtm_id = "GTM-KMX2MJK6"
 
     # The same address in parts, for the JSON-LD's PostalAddress. Change both together.
     [params.postal]
