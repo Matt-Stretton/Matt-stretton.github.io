@@ -70,8 +70,9 @@ projects, and Hugo's file watcher then silently misses edits. Port 1313 is often
 SFE site's server: leave it and use `make serve PORT=1315`.
 
 `make build` and `make test` use the old workflow's flags (`--gc --minify`) and
-`HUGO_ENVIRONMENT=production`, but not its `--baseURL`, which came from the Pages deployment. So the
-build uses `config.toml`'s `baseURL`, `https://aklent.co.nz/`.
+`HUGO_ENVIRONMENT=production`. Every build, the deploy's included, uses `config.toml`'s `baseURL`,
+`https://aklent.co.nz/` (the deploy took the Pages settings' base URL until 2026-11-30, which was
+`http://` while "Enforce HTTPS" was off).
 
 ### What `make test` checks
 
@@ -94,7 +95,7 @@ mechanical stops them going live: "Not done yet" is the list to clear.
 ## Layout
 
 ```
-config.toml               title, baseURL, [params] (description, keywords, legal_title, the
+config.toml               title, baseURL, [params] (description, legal_title, the
                           contact hours (display line plus hours_days / hours_open / hours_close
                           for the JSON-LD) and address lines, the phone (E.164 and as written),
                           email and maps_url), menus
@@ -201,8 +202,11 @@ with the hero; both are in git on `main` before that date. `static/imgs/hero.jpg
 - **Most of the home page is template, not content.** The name, credentials and subtitle are in `partials/name-block.html`,
   the About heading and placeholders in `partials/home.html`, the logos in `partials/marquee-logos.html`, the contact placeholders in
   `partials/footer.html`. Only the services list is data (`data/services.yaml`).
-- **The `<head>` ignores the page.** `baseof.html` writes the site `description`, `keywords` and
-  title into every page's meta description and OG/Twitter tags; the social image is `/imgs/social.png`.
+- **The `<head>` follows the page only a little.** The meta description and OG/Twitter text are the
+  page's front-matter `description` and "Title | site title", or the site's own on the home page;
+  `noindex: true` in front matter adds a robots noindex (the thank-you page, which is also out of
+  the sitemap). There is no `keywords` meta (removed 2026-11-30: Google ignores it). Tag, category
+  and RSS pages are not built (`disableKinds`). The social image is `/imgs/social.png`.
 - **The marquee's logos are recoloured by CSS, not edited.** `filter: brightness(0) invert(1)` turns
   every opaque pixel white, which is why the ANZHNCS SVG's unfilled (black) paths show too.
 - **The SCSS goes through LibSass.** `toCSS` with no `transpiler` is LibSass, which needs the extended
@@ -275,12 +279,12 @@ to be set up that day). The footer bar carries a small RAH Panthers logo
    `hours_open`, `hours_close`). Telephone and email are added automatically once `params.phone` /
    `params.email` / `params.maps_url` are set. The address comes from `params.postal`, which repeats
    `params.address` in parts: change both together.
-7. **aklent.co.nz is not pointed anywhere.** The site is published at
-   https://matt-stretton.github.io/ by `.github/workflows/pages.yml` on every push to `main`
-   (since 2026-11-17): `make setup`, `make check`, `make test`, then the production build with the
-   Pages base URL, `actions/upload-pages-artifact` and `actions/deploy-pages`. The workflow names
-   no Hugo version; `make check` fails if it does. The custom domain is still to do: the DNS
-   records, then Settings > Pages > Custom domain. The build picks the new base URL up by itself.
+7. **The site is live at https://aklent.co.nz/** (matt-stretton.github.io redirects there; HTTPS
+   enforced since 2026-11-30), published by `.github/workflows/pages.yml` on every push to `main`:
+   `make setup`, `make check`, `make test`, then the production build with `config.toml`'s base
+   URL, `actions/upload-pages-artifact` and `actions/deploy-pages`. The workflow names no Hugo
+   version; `make check` fails if it does. Still to do: Search Console and a Google Business
+   Profile.
 
 `make test` cannot see any of the above: the placeholders are deliberately not a pattern it flags.
 

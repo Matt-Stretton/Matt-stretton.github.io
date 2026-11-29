@@ -14,12 +14,20 @@
     </script>
     {{- end }}
     <title>{{ block "title" . }}{{ .Site.Title }}{{ end }}</title>
+    {{- /* The social cards and meta description follow the page: its own title
+           and front-matter description, the site's on the home page. */}}
+    {{- $title := .Site.Title }}
+    {{- if not .IsHome }}{{ $title = printf "%s | %s" .Title .Site.Title }}{{ end }}
+    {{- $description := .Description | default .Site.Params.description }}
 
     <!-- meta -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{{ .Site.Params.description }}">
-    <meta name="keywords" content="{{ .Site.Params.keywords }}">
+    <meta name="description" content="{{ $description }}">
+    {{- /* noindex: true in front matter (the form's thank-you page) */}}
+    {{- if .Params.noindex }}
+    <meta name="robots" content="noindex, follow">
+    {{- end }}
 
     <meta name="theme-color" content="#0F2340">
 
@@ -32,13 +40,15 @@
     <!-- Social cards -->
     <meta property="og:url" content="{{ .Permalink }}" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="{{ .Site.Title }}" />
-    <meta property="og:description" content="{{ .Site.Params.description }}" />
+    <meta property="og:locale" content="en_NZ" />
+    <meta property="og:title" content="{{ $title }}" />
+    <meta property="og:description" content="{{ $description }}" />
     <meta property="og:image" content="{{ "/imgs/social.png" | absURL }}" />
+    <meta property="og:image:alt" content="Dr Matt Stretton, ENT, Head and Neck Surgeon" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="{{ .Site.Title }}" />
-    <meta name="twitter:description" content="{{ .Site.Params.description }}" />
+    <meta name="twitter:title" content="{{ $title }}" />
+    <meta name="twitter:description" content="{{ $description }}" />
     <meta name="twitter:image" content="{{ "/imgs/social.png" | absURL }}" />
 
     <!-- fonts: the stylesheet @imports them; these let the browser start the connection early -->

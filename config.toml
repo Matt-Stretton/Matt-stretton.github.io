@@ -5,6 +5,10 @@ theme = "necksurgery"
 
 enableRobotsTXT = true
 
+# No tag or category pages (nothing is tagged) and no RSS feed (no posts):
+# they were empty pages in the sitemap.
+disableKinds = ["taxonomy", "term", "rss"]
+
 pagination.pagerSize = 20
 
 [params]
@@ -16,7 +20,6 @@ pagination.pagerSize = 20
     # Only the services Matt listed; nothing about him beyond them until his
     # bio and credentials arrive.
     description = "Dr Matt Stretton, ENT, head and neck surgeon: head and neck cancer, neck lumps, thyroid and parathyroid, nose and sinus, snoring and sleep apnoea, and children's ENT."
-    keywords = "Dr Matt Stretton, ENT, head and neck surgeon, head and neck cancer, robotic surgery, neck lumps, skin cancer, mouth, tongue and lip lesions, salivary gland, swallowing and voice problems, thyroid nodules, thyroid cancer, goitre, parathyroid, thyroglossal duct cyst, nasal blockage, allergy, deviated septum, turbinates, rhinitis, sinusitis, snoring, sleep apnoea, tonsillitis, bleeding nose, epistaxis, paediatric ENT, enlarged tonsils, adenoids, glue ear, ear infections"
 
     # Contact ------------
     # Hours and address are known (2026-11-02), the suite number and email since

@@ -3,10 +3,16 @@
        services Matt listed, and the opening hours (config.toml's hours_days,
        hours_open, hours_close). Telephone, email and the map link join from
        config.toml once set. The postal address is params.postal. */ -}}
+{{- /* Some items are listed under two groups ("Tonsillitis"), or twice in
+       different case ("Neck lumps"); the JSON-LD names each once. */ -}}
 {{- $services := slice -}}
+{{- $seen := slice -}}
 {{- range hugo.Data.services -}}
   {{- range .items -}}
-    {{- $services = $services | append (dict "@type" "MedicalProcedure" "name" .) -}}
+    {{- if not (in $seen (lower .)) -}}
+      {{- $seen = $seen | append (lower .) -}}
+      {{- $services = $services | append (dict "@type" "MedicalProcedure" "name" .) -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- $ld := dict
