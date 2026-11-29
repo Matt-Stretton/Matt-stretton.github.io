@@ -17,8 +17,8 @@ his name in tracked capitals (the second line gold), credentials, role and subti
 scrub photo; below desktop a short navy intro (monogram, the same name block, a gold button) comes
 before the nav bar, then the photo, then About. Then the bio's last paragraph as a pull quote,
 a moving band of affiliation logos; four service tiles on a cream band; and a navy contact section. Jost headings, Inter body
-text, navy, gold and maroon. **Much of the copy is still bracketed placeholders**, and
-the privacy policy is still the old practice's text with the names taken out: see "Not done yet".
+text, navy, gold and maroon. The privacy policy is the old practice's text with Matt's company in
+its place, published since 2026-11-30 but not reviewed: see "Not done yet".
 
 Its remote is `Matt-Stretton/Matt-stretton.github.io` on GitHub (public, since 2026-11-17), and a
 push to `main` builds and publishes it to GitHub Pages (`.github/workflows/pages.yml`). See "Branches" for what is on which. Within SFE it sits at
@@ -99,7 +99,7 @@ config.toml               title, baseURL, [params] (description, keywords, legal
                           for the JSON-LD) and address lines, the phone (E.164 and as written),
                           email and maps_url), menus
 content/
-  privacy-policy.html     /privacy-policy/  (a draft, so not built: the old practice's policy, names replaced by placeholders)
+  privacy-policy.html     /privacy-policy/  (Auckland Head and Neck Ltd's; the old practice's text plus an analytics clause)
   thankyou.html           /thankyou/  (the contact form's landing page)
 data/services.yaml        the four service groups and their items, in Matt's words; each names its icon
 static/imgs/
@@ -234,11 +234,10 @@ with the hero; both are in git on `main` before that date. `static/imgs/hero.jpg
 All of this must be done **before the site is published, pushed to a public repository, or shown
 to anyone as finished**. Matt has seen nothing of it yet.
 
-**Placeholders on the page** (every one is in `[square brackets]` so it cannot pass for fact):
-
-| Where | Placeholder |
-|---|---|
-| `content/privacy-policy.html` | **hidden since 2026-11-17** (`draft: true`, footer link and menu entry commented out) until the text is Matt's own. Still in it: `[Company name]` (twice), `[practice email address]`, `[date]`, and a visible note that the policy must be replaced or reviewed |
+**No placeholders are left on the page.** The privacy policy was hidden from 2026-11-17 and
+published again on 2026-11-30, filled in with Matt's company, Auckland Head and Neck Ltd (NZBN
+9429052253102; he is its director and only shareholder), the contact email and the date, and its
+"must be reviewed" note removed (owner, 2026-11-30).
 
 The phone number (09 219 1865) came from Matt on 2026-11-25. The credentials (MBChB FRACS) and role, and the footer bar's legal name (Dr Matt Stretton),
 lost their brackets on 2026-11-17 on the owner's say-so.
@@ -250,8 +249,11 @@ to be set up that day). The footer bar carries a small RAH Panthers logo
 
 **Still Nick's, or unconfirmed:**
 
-1. **The privacy policy's text and structure** are Neck Surgery Limited's with the names removed.
-   It needs Matt's own policy (or a reviewed one) for his practice.
+1. **The privacy policy's text and structure** are Neck Surgery Limited's with Matt's company in
+   their place, plus a clause on Google Tag Manager and Google Analytics (2026-11-30). Nobody has
+   reviewed it for his practice. The analytics clause says the data is aggregate, not used to
+   identify anyone, and never carries the enquiry form or health information: if the GTM
+   container is given more tags (advertising, remarketing, form tracking), change the clause.
 2. **The affiliation logos** (Royal Australasian College of Surgeons, Southern Cross, nib) are
    the files that came with Nick's site, and the ANZHNCS logo is the society's own SVG from
    anzhncs.org. Matt named these bodies; whether he holds each membership or provider status is
