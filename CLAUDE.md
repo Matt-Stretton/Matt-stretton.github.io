@@ -243,7 +243,7 @@ published again on 2026-11-30, filled in with Matt's company, Auckland Head and 
 9429052253102; he is its director and only shareholder), the contact email and the date, and its
 "must be reviewed" note removed (owner, 2026-11-30).
 
-The phone number (09 219 1865) came from Matt on 2026-11-25. The credentials (MBChB FRACS) and role, and the footer bar's legal name (Dr Matt Stretton),
+The phone number is 09 219 1809 (owner, 2026-12-08; it replaced the one Matt gave on 2026-11-25). The credentials (MBChB FRACS) and role, and the footer bar's legal name (Dr Matt Stretton),
 lost their brackets on 2026-11-17 on the owner's say-so.
 
 **Matt's copy arrived on 2026-11-11**: the About bio, the Services intro, two service-list
