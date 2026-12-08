@@ -37,7 +37,10 @@
 <section class="marquee" aria-label="Affiliations">
     <div class="marquee__track">
         {{ partial "marquee-logos.html" (dict "copy" false) }}
+        {{/* five copies: with the first, $marquee-sets in _marquee.scss */}}
+        {{- range seq 5 }}
         {{ partial "marquee-logos.html" (dict "copy" true) }}
+        {{- end }}
     </div>
 </section>
 

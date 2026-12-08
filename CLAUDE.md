@@ -105,8 +105,10 @@ content/
 data/services.yaml        the four service groups and their items, in Matt's words; each names its icon
 static/imgs/
   matt-stretton-scrubs.webp   the About photo ("The photo"); matt-stretton.webp is the old headshot, unused
-  logo_college_of_surgens.png, logo-southen-cross.svg, logo-anzhncs.svg, logo-nib.svg
-                          affiliation logos (logo-nib.svg is unused: the marquee inlines nib's path)
+  logo-racs-white.png, logo-southern-cross-white.svg, logo-anzhncs-white.svg
+                          the marquee's logos, all-white copies of logo_college_of_surgens.png,
+                          logo-southen-cross.svg and logo-anzhncs.svg (originals, unused, as is
+                          logo-nib.svg: the marquee inlines nib's path)
   social.png              1200x630 OG/Twitter card; favicon-32.png, favicon-16.png,
                           apple-touch-icon.png (gold "MS" on navy). All four generated with PIL.
 themes/necksurgery/       the theme, tracked here, not a submodule
@@ -132,7 +134,7 @@ themes/necksurgery/       the theme, tracked here, not a submodule
     name-block.html       the two-line name, credentials, role and subtitle; the three lines
                           under the name share one font, size and colour. In the intro and
                           at the top of About; only one shows at any width
-    marquee-logos.html    one set of affiliation logos; home.html renders it twice to loop
+    marquee-logos.html    one set of affiliation logos; home.html renders it six times to loop
     icons/*.html          the four service icons (neck, thyroid, nose, child): a gold line
                           drawing in two weights (thick outline, thin detail) inside the
                           monogram's double diamond; classes in components/_sections.scss
@@ -207,8 +209,8 @@ with the hero; both are in git on `main` before that date. `static/imgs/hero.jpg
   `noindex: true` in front matter adds a robots noindex (the thank-you page, which is also out of
   the sitemap). There is no `keywords` meta (removed 2026-11-30: Google ignores it). Tag, category
   and RSS pages are not built (`disableKinds`). The social image is `/imgs/social.png`.
-- **The marquee's logos are recoloured by CSS, not edited.** `filter: brightness(0) invert(1)` turns
-  every opaque pixel white, which is why the ANZHNCS SVG's unfilled (black) paths show too.
+- **The marquee's `rotateY(.01deg)` is not a leftover.** Without a 3D tilt Firefox snaps the slow-moving
+  logos to whole pixels and the band stutters; Chrome does not, so check changes to it in Firefox.
 - **The SCSS goes through LibSass.** `toCSS` with no `transpiler` is LibSass, which needs the extended
   edition and which Hugo deprecated in 0.153.0 (a warning every build). The old workflow installed
   Dart Sass, but nothing asked for it, so it was never used. LibSass also tries to evaluate CSS
